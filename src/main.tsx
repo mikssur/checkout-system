@@ -1,10 +1,24 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+import { CartProvider } from './context/CartProvider';
+import App from './App';
+
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: '#26929e',
+    },
+  },
+});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <CartProvider>
+        <App />
+      </CartProvider>
+    </ThemeProvider>
+  </StrictMode>
+);
