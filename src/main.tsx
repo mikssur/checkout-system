@@ -1,16 +1,9 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ThemeProvider, createTheme, CssBaseline } from '@mui/material';
+import { ThemeProvider, CssBaseline } from '@mui/material';
 import { CartProvider } from './context/CartProvider';
+import { theme } from './theme';
 import App from './App';
-
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#26929e',
-    },
-  },
-});
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
