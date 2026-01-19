@@ -1,12 +1,5 @@
 import { useState } from 'react';
-import {
-  AppBar,
-  Toolbar,
-  Typography,
-  IconButton,
-  Badge,
-  Box,
-} from '@mui/material';
+import { AppBar, Toolbar, Typography, IconButton, Badge, Box } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { useCart } from '../../hooks/useCart';
 import { CartDrawer } from '../Cart/CartDrawer';

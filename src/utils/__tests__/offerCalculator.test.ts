@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  findOfferForProduct,
-  calculateItemPrice,
-  calculateCart,
-} from '../offerCalculator';
+import { findOfferForProduct, calculateItemPrice, calculateCart } from '../offerCalculator';
 import type { CartItem, Offer, Product } from '../../types';
 
 const apple: Product = { id: 'apple', name: 'Apple', price: 0.3 };

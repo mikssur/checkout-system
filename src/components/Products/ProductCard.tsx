@@ -14,9 +14,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <Card>
       <CardContent>
-        <Box sx={{ fontSize: 48, textAlign: 'center', mb: 1 }}>
-          {product.image}
-        </Box>
+        <Box sx={{ fontSize: 48, textAlign: 'center', mb: 1 }}>{product.image}</Box>
         <Typography variant="h6" component="h2" gutterBottom>
           {product.name}
         </Typography>

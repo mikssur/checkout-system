@@ -1,10 +1,7 @@
 import type { CartItem, Offer, AppliedOffer, CartCalculation } from '../types';
 import { roundPrice } from './priceCalculator';
 
-export const findOfferForProduct = (
-  productId: string,
-  offers: Offer[]
-): Offer | undefined => {
+export const findOfferForProduct = (productId: string, offers: Offer[]): Offer | undefined => {
   return offers.find((offer) => offer.productId === productId);
 };
 
@@ -39,10 +36,7 @@ export const calculateItemPrice = (
   };
 };
 
-export const calculateCart = (
-  items: CartItem[],
-  offers: Offer[]
-): CartCalculation => {
+export const calculateCart = (items: CartItem[], offers: Offer[]): CartCalculation => {
   let subtotal = 0;
   let total = 0;
   const appliedOffers: AppliedOffer[] = [];

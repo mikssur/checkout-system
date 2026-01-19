@@ -19,17 +19,13 @@ const initialState: CartState = {
 const cartReducer = (state: CartState, action: CartAction): CartState => {
   switch (action.type) {
     case 'ADD_ITEM': {
-      const existingItem = state.items.find(
-        (item) => item.product.id === action.product.id
-      );
+      const existingItem = state.items.find((item) => item.product.id === action.product.id);
 
       if (existingItem) {
         return {
           ...state,
           items: state.items.map((item) =>
-            item.product.id === action.product.id
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
+            item.product.id === action.product.id ? { ...item, quantity: item.quantity + 1 } : item
           ),
         };
       }
@@ -57,9 +53,7 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
       return {
         ...state,
         items: state.items.map((item) =>
-          item.product.id === action.productId
-            ? { ...item, quantity: action.quantity }
-            : item
+          item.product.id === action.productId ? { ...item, quantity: action.quantity } : item
         ),
       };
     }

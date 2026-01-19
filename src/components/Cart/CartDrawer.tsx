@@ -1,11 +1,4 @@
-import {
-  Drawer,
-  Box,
-  Typography,
-  List,
-  Button,
-  IconButton,
-} from '@mui/material';
+import { Drawer, Box, Typography, List, Button, IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useCart } from '../../hooks/useCart';
 import { offers } from '../../data/offers';
@@ -24,7 +17,9 @@ export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <Box sx={{ width: 350, height: '100%', display: 'flex', flexGrow: 1, flexDirection: 'column' }}>
+      <Box
+        sx={{ width: 350, height: '100%', display: 'flex', flexGrow: 1, flexDirection: 'column' }}
+      >
         <Box sx={{ p: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Typography variant="h6">Shopping Cart</Typography>
           <IconButton onClick={onClose}>
