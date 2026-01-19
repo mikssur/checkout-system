@@ -8,10 +8,10 @@ import {
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { useCart } from '../../hooks/useCart';
-import { useOffers } from '../../hooks/useOffers';
 import { offers } from '../../data/offers';
 import { CartItemRow } from './CartItemRow';
 import { CartSummary } from './CartSummary';
+import { calculateCart } from '../../utils';
 
 interface CartDrawerProps {
   open: boolean;
@@ -20,7 +20,7 @@ interface CartDrawerProps {
 
 export const CartDrawer = ({ open, onClose }: CartDrawerProps) => {
   const { items, clearCart } = useCart();
-  const calculation = useOffers(items, offers);
+  const calculation = calculateCart(items, offers);
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
