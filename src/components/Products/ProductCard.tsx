@@ -9,7 +9,9 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
-  const { addItem } = useCart();
+  const { addItem, items } = useCart();
+
+  const cartQuantity = items.find((item) => item.product.id === product.id)?.quantity || 0;
 
   return (
     <Card>
@@ -22,6 +24,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           {formatPrice(product.price)}
         </Typography>
         <Button
+          disabled={cartQuantity >= product.limit}
           variant="contained"
           startIcon={<AddShoppingCartIcon />}
           onClick={() => addItem(product)}
